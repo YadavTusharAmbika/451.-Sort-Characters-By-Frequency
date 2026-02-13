@@ -1,1 +1,40 @@
+ this is C++ code 
 
+
+class Solution {
+public:
+typedef pair<char , int>P;
+// jaha jaha pair of char likhna hoga waha P likh dunga 
+    string frequencySort(string s) {
+        
+        //az,AZ 
+        //vector<pair<char,int>>vec(123);
+        vector<P> vec(123);
+        for(char &ch :s){
+            int freq = vec[ch].second; // vec ch se pair mil gya , scond freq agar 0    
+            //raha toh +1 kar dege 
+            vec[ch] = {ch,freq+1}; // freq jo hogi ab +1 kar dege 
+        }
+        auto lambda = [&]( P &p1, P &p2){ 
+            // vec of pair hai toh p1,p2
+        return p1.second>p2.second ;
+        };
+
+        sort(begin(vec),end (vec),lambda);
+
+          string result =""; // result empty hai abhi 
+         for(int i = 0;i<=122; i++){
+         if(vec[i].second>0){ //0 se badha hona chaiye freq
+        char ch = vec[i].first;
+        int freq = vec[i].second;
+        string temp = string(freq,ch);
+        result += temp;
+
+
+    }
+ }
+    return result;
+        
+    }
+
+};
